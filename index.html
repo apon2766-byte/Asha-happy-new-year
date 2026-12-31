@@ -1,384 +1,690 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>ASHA — A MIDNIGHT MEMORY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Asha ❤️ | Happy New Year 2027</title>
 <style>
-:root{--bg:#080812;--deep:#21143B;--vio:#8D5BCE;--rose:#E9A9C7;--gold:#F4D59A;--ink:#F8F0F5;--sub:#B9AFC7}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.7;text-align:center;overflow-x:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.aura{position:fixed;inset:-20%;background:radial-gradient(circle at 25% 25%,#8D5BCE44,transparent 40%),radial-gradient(circle at 80% 70%,#21143B,transparent 45%);animation:aura 14s ease-in-out infinite alternate}
-@keyframes aura{to{transform:translate(6%,-4%) scale(1.1)}}
-.page{display:none;position:relative;z-index:1;min-height:100vh;padding:48px 18px 150px;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s,filter .6s,transform .6s}
-.page.on{display:flex;animation:in 1s ease}
-.page.leave{opacity:0;filter:blur(10px);transform:scale(1.06)}
-@keyframes in{from{opacity:0;filter:blur(8px);transform:scale(.95)}}
-h1,h2,.serif{font-family:"Noto Serif Bengali",Georgia,serif;font-weight:400;color:var(--gold);text-shadow:0 0 24px #f4d59a66;line-height:1.35}
-h1{font-size:clamp(34px,11vw,70px)}h2{font-size:clamp(24px,7vw,40px)}
-.sub{color:var(--sub)}
-button{font:inherit;color:var(--ink);background:#ffffff0f;border:1px solid var(--rose);border-radius:40px;padding:10px 20px;box-shadow:0 0 18px #8d5bce55;cursor:pointer}
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ background:radial-gradient(ellipse at 50% 10%,#57213f,#291027 50%,#140817);
+ color:#fff0f6;
+ font-family:'Hind Siliguri',sans-serif;
+ overflow-x:hidden;
+}
+.page{
+ display:none;min-height:100vh;padding:28px 16px;
+ align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;animation:pageIn .7s ease;
+}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(30px,8vw,52px);
+ color:#ffb3d1;text-shadow:0 0 22px #ff65a566;
+ margin-bottom:14px;
+}
+h2{color:#bd4778;margin-bottom:15px}
+p{line-height:1.9;color:#f9dce9}
+.small{font-size:13px;color:#d7aabe;margin-top:14px}
+button{
+ border:1px solid #ffb5d1;
+ background:linear-gradient(135deg,#ff78ac,#a92e6a);
+ color:white;padding:12px 24px;border-radius:30px;
+ font:inherit;font-size:16px;cursor:pointer;margin:9px 5px;
+ box-shadow:0 6px 22px #ff4f9a33;
+}
 button:active{transform:scale(.96)}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.hide{display:none!important}
-#num{font-size:clamp(68px,24vw,150px);font-variant-numeric:tabular-nums}
-.pop{animation:pop 1s}
-@keyframes pop{0%{opacity:0;transform:scale(.7)}25%{opacity:1}80%{opacity:1}100%{opacity:.2;transform:scale(1.08)}}
-#flash{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle,#F4D59Acc,#8D5BCE66 35%,transparent 75%)}
-#dots{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:8px}
-#dots i{width:22px;height:3px;border-radius:3px;background:#ffffff22}#dots i.on{background:var(--gold)}
-.reveal span{display:inline-block;animation:in 1s both;color:var(--rose)}
-.env{position:relative;width:min(290px,80vw);height:190px;margin-top:50px;perspective:900px;background:#2b1a4d;border:1px solid var(--rose);border-radius:8px;padding:0;transition:transform .5s}
-.env i{position:absolute;inset:0;display:block}
-.flap{background:linear-gradient(#5b3a8c,#3b2466);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .9s .4s,z-index 0s 1s;z-index:4}
-.front{background:linear-gradient(#3b2466,#170e2b);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
-.env .paper{inset:12px;background:#fbeff4;z-index:2;transition:transform 1s 1.2s}
-.env .seal{inset:88px auto auto calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--rose);color:#5a1d3d;font:24px/44px serif;z-index:5;transition:.4s}
-.env.open{transform:scale(1.06)}.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .paper{transform:translateY(-75px)}.env.open .seal{opacity:0;transform:scale(2) rotate(40deg)}
-.letter{width:100%;max-width:520px;padding:24px 20px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff1f;box-shadow:0 14px 40px #000a;text-align:left;white-space:pre-wrap;line-height:2;font-family:"Noto Serif Bengali",Georgia,serif;transform-origin:top;animation:unfold 1s}
-@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-75deg)}}
-.wave{display:flex;gap:4px;height:28px;align-items:center}
-.wave i{width:4px;height:6px;background:var(--rose);border-radius:4px}
-.wave.on i{animation:wv .6s infinite alternate}.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
-@keyframes wv{to{height:28px}}
-input[type=range]{accent-color:var(--gold);min-width:0}
-#pw{font-size:26px;width:220px;text-align:center;letter-spacing:10px;padding:8px;border-radius:14px;border:1px solid var(--vio);background:#080812cc;color:var(--gold)}
-#lock{display:flex;flex-direction:column;align-items:center;gap:14px}
-#icon{font-size:60px;transition:transform .9s}#lock.ok #icon{transform:rotateY(360deg) scale(1.4)}
-#lock.no{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.frame{width:100%;max-width:440px;height:52vh;padding:12px;border:1px solid var(--rose);border-radius:200px 200px 16px 16px;box-shadow:0 0 40px #e9a9c744;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0d0b1c}
-.frame img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;filter:blur(8px);transform:scale(.9);transition:opacity 1s,filter 1s,transform 6s linear}
-.frame img.show{opacity:1;filter:none;transform:scale(1)}
-.stage{height:320px;width:100%;display:flex;align-items:center;justify-content:center;perspective:900px}
-.cake{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateY(30px) rotateX(-30deg) rotateY(-18deg)}
-.f{position:absolute;left:-110px;top:-45px;width:220px;height:90px;background:linear-gradient(#f8e6d8 0 18%,#3b2466 19% 62%,#E9A9C7 63% 70%,#21143B 71%);border:1px solid #f4d59a88}
-.top{position:absolute;left:-110px;top:-110px;width:220px;height:220px;transform:translateY(-45px) rotateX(90deg);background:radial-gradient(#fff7ee,#E9A9C7);border:6px double #c99b4a;color:#4b1f55;display:flex;align-items:center;justify-content:center;padding-top:30px;font:bold 21px/1.6 Georgia,serif}
-.c{position:absolute;left:-4px;top:-95px;width:8px;height:50px;background:repeating-linear-gradient(45deg,#fff 0 4px,var(--gold) 4px 8px)}
-.c:after,.c:before{content:"";position:absolute;left:-3px;top:-22px;width:14px;height:21px;border-radius:50%}
-.c:after{background:radial-gradient(at 50% 70%,#fff,#ffd36b 45%,#ff7a3d);box-shadow:0 0 22px 7px #ffb34788;animation:fl .25s infinite alternate}
-@keyframes fl{to{transform:scale(.85,1.12) rotate(5deg)}}
-.puff .c:after{animation-duration:.08s;transform:skewX(30deg)}
-.out .c:after{opacity:0;animation:none}
-.out .c:before{background:#ddd;filter:blur(4px);animation:smoke 2.5s forwards}
-@keyframes smoke{from{opacity:.7}to{opacity:0;transform:translate(10px,-60px) scale(2)}}
-.out .top{box-shadow:0 0 50px var(--gold)}
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0d0a1cee;border-top:1px solid #ffffff1f;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:12px}
-#bar div{display:flex;gap:8px;align-items:center;justify-content:center}
-#bar button{padding:4px 12px}#seek{flex:1}
+button:disabled{opacity:.5}
+input{
+ padding:13px 17px;border-radius:12px;border:1px solid #e99abb;
+ background:#fff5fa;color:#54203d;font-size:18px;width:85%;
+}
+.glass{
+ background:#ffffff0d;border:1px solid #ffb5d533;
+ border-radius:22px;padding:25px;width:min(100%,500px);
+ box-shadow:0 10px 45px #0005;backdrop-filter:blur(12px);
+}
+.heart{font-size:52px;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.16)}}
+.count{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,10vw,65px);
+ letter-spacing:3px;margin:25px 0;color:white;
+ text-shadow:0 0 25px #ff5b9f;
+}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-30px;color:#ff9fc5;animation:fall linear forwards;opacity:.7}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+.page>*{position:relative;z-index:1}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+
+/* ENVELOPE */
+.envelope{
+ width:min(290px,80vw);height:185px;background:#f8b5ce;
+ border-radius:8px;position:relative;margin:35px auto;
+ cursor:pointer;box-shadow:0 10px 40px #0006;overflow:hidden;
+}
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:145px solid transparent;border-right:145px solid transparent;
+ border-top:110px solid #ff8fb8;z-index:2;
+}
+.envelope:after{
+ content:"❤️";position:absolute;font-size:35px;
+ top:75px;left:calc(50% - 17px);z-index:3;
+}
+
+/* LETTER - PARCHMENT LOOK */
+.letter-stage{
+ width:min(520px,96vw);position:relative;
+ padding:20px 0 12px;
+}
+.letter-paper{
+ position:relative;
+ background:
+  radial-gradient(ellipse at 10% 15%,#fff9e8 0,transparent 40%),
+  linear-gradient(135deg,#f8dfbd,#fff0d9 48%,#eac9a4);
+ color:#4a2b24;
+ padding:30px 22px 38px;
+ min-height:260px;
+ border-radius:5px 12px 6px 10px;
+ box-shadow:0 12px 35px #0008,inset 0 0 35px #ad754533;
+ border:1px solid #f1d2aa;
+ overflow:hidden;
+}
+.letter-paper:before{
+ content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 29px,#9b684a 30px);
+}
+.letter-heading{
+ position:relative;color:#bb315d;font-size:27px;font-weight:700;
+ margin-bottom:22px;
+}
+.letter-heading:after{
+ content:"";display:block;width:75%;height:2px;
+ background:#c76a70;margin:8px auto 0;transform:rotate(-1deg);
+}
+.letter-body{
+ position:relative;color:#39241f;font-size:clamp(18px,4.7vw,23px);
+ line-height:1.95;font-weight:600;min-height:125px;
+ text-align:center;overflow-wrap:anywhere;
+}
+#writingPen{
+ position:relative;display:inline-block;
+ font-size:25px;vertical-align:middle;
+ animation:penMove .22s infinite alternate;
+}
+@keyframes penMove{from{transform:translateY(1px) rotate(-14deg)}to{transform:translateY(-3px) rotate(5deg)}}
+.message-count{font-family:'Playfair Display',serif;margin-top:15px;color:#f9c8df}
+
+/* PHOTO */
+.photo{
+ width:min(330px,90vw);height:390px;object-fit:cover;
+ border-radius:18px;border:3px solid #ffb5d5;
+ box-shadow:0 10px 40px #0007;
+}
+.photo-caption{margin:18px 0}
+
+/* REALISTIC CAKE DESIGN */
+.cake-area{
+ width:min(450px,98vw);height:405px;
+ position:relative;margin:15px auto 5px;
+ display:flex;align-items:flex-end;justify-content:center;
+}
+.cake-plate{
+ position:absolute;bottom:13px;width:94%;height:36px;
+ border-radius:50%;
+ background:linear-gradient(180deg,#fff,#d9c6ce 48%,#8b6c7b);
+ box-shadow:0 9px 20px #0008;
+}
+.cake-plate:after{
+ content:"";position:absolute;inset:5px 5%;
+ border-radius:50%;border:2px solid #fff9;
+}
+.cake-body{
+ position:absolute;bottom:35px;width:80%;height:165px;
+ border-radius:17px 17px 30px 30px;
+ background:
+ linear-gradient(90deg,#a96d67 0%,#f5d4c8 15%,#fff0e7 40%,#f4d4c8 75%,#9e625c 100%);
+ box-shadow:inset 0 -14px 20px #824c4b55,inset 0 5px 12px #fff9,0 8px 14px #0005;
+}
+.cake-middle{
+ position:absolute;bottom:35px;width:80%;height:54px;
+ background:linear-gradient(180deg,#6b302b,#a14d3d 50%,#632d2c);
+ border-top:5px solid #f6d9c9;border-bottom:5px solid #f6d9c9;
+ z-index:2;
+}
+.cake-top{
+ position:absolute;bottom:181px;width:80%;height:55px;
+ border-radius:50%;
+ background:radial-gradient(ellipse at 50% 30%,#fff8f1,#f7dcd3 75%,#d6a79b);
+ z-index:3;
+}
+.chocolate-top{
+ position:absolute;bottom:191px;width:80%;height:42px;
+ border-radius:50%;
+ background:radial-gradient(ellipse at 50% 30%,#74372c,#3c1715 80%);
+ z-index:4;
+}
+.choc-drip{
+ position:absolute;bottom:164px;width:80%;height:42px;
+ z-index:5;display:flex;justify-content:space-around;
+ pointer-events:none;
+}
+.choc-drip span{
+ width:12px;height:32px;background:linear-gradient(90deg,#32100f,#6b2a20,#30100e);
+ border-radius:0 0 9px 9px;
+ box-shadow:1px 2px 3px #32100f88;
+}
+.choc-drip span:nth-child(2n){height:23px}
+.choc-drip span:nth-child(3n){height:39px}
+.cake-cream{
+ position:absolute;bottom:207px;width:80%;z-index:6;
+ display:flex;justify-content:space-around;
+}
+.cream{
+ width:37px;height:25px;
+ background:radial-gradient(circle at 35% 25%,#fff,#ffe9e8 65%,#e8b9b5);
+ border-radius:50% 50% 45% 45%;
+ box-shadow:0 3px 4px #713e3e33;
+}
+.berry{
+ position:absolute;z-index:7;width:23px;height:23px;
+ border-radius:50% 50% 45% 45%;
+ background:radial-gradient(circle at 30% 25%,#ff9b91,#d00c27 50%,#780c1e);
+ box-shadow:inset -3px -4px 5px #610b1d;
+}
+.berry:after{
+ content:"";position:absolute;top:3px;left:7px;width:3px;height:3px;
+ background:#ffe1a3;border-radius:50%;
+ box-shadow:7px 4px #ffe1a3,2px 11px #ffe1a3;
+}
+.cake-plaque{
+ position:absolute;z-index:9;bottom:207px;
+ width:145px;height:55px;border-radius:45% 45% 35% 35%;
+ background:linear-gradient(145deg,#f9e1c3,#d7a878);
+ border:2px solid #a76b43;
+ box-shadow:0 3px 7px #0006;
+ display:flex;align-items:center;justify-content:center;
+ color:#52251e;font-family:'Dancing Script',cursive;
+ font-weight:700;font-size:18px;line-height:1.05;
+ transform:rotate(-2deg);
+}
+.candles{
+ position:absolute;z-index:11;bottom:246px;width:54%;
+ display:flex;justify-content:space-evenly;align-items:flex-end;
+}
+.candle{
+ width:12px;height:48px;border-radius:4px;
+ background:repeating-linear-gradient(135deg,#fff 0 6px,#ed9fbd 6px 10px);
+ box-shadow:inset -3px 0 4px #c47b98;
+ position:relative;
+}
+.flame{
+ position:absolute;width:15px;height:23px;left:-1px;top:-24px;
+ border-radius:55% 55% 50% 50%;
+ background:radial-gradient(ellipse at 50% 70%,#fff 0 15%,#ffe26d 35%,#ff8a21 70%,#ff4d00);
+ box-shadow:0 0 12px #ffae35,0 0 25px #ff7b24aa;
+ transform-origin:50% 90%;animation:flame .15s infinite alternate;
+}
+@keyframes flame{from{transform:rotate(-5deg) scale(.94)}to{transform:rotate(5deg) scale(1.06)}}
+.candle.off .flame{display:none}
+.cake-decoration{
+ position:absolute;bottom:50px;z-index:8;width:80%;
+ display:flex;justify-content:space-around;
+}
+.choc-chip{
+ width:6px;height:5px;border-radius:50%;background:#4b211b;
+}
+
+/* HANDWRITTEN LETTER */
+.paper{
+ width:min(450px,95%);
+ background:linear-gradient(135deg,#f8dfbd,#fff0d9,#eac9a4);
+ color:#51352d;padding:30px 23px;border-radius:5px;
+ box-shadow:0 10px 30px #0006;text-align:left;
+ line-height:2;font-size:19px;white-space:pre-wrap;min-height:180px;
+}
+.paper p{color:#51352d;font-weight:500}
 </style>
 </head>
 <body>
-<div class="aura"></div><canvas id="cv"></canvas><div id="flash"></div>
-<div id="dots" class="hide"><i></i><i></i><i></i><i></i><i></i></div>
 
-<section class="page on" id="p1">
-  <h2>Something Special Is Waiting For You...</h2>
-  <p class="sub">Just 6 Seconds...</p>
-  <div class="serif" id="num">00:06</div>
-  <button id="start">✨ START EXPERIENCE</button>
+<div id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<section class="page active" id="home">
+ <div class="heart">❤️‍🩹</div>
+ <h1>Something Beautiful</h1>
+ <p>একটি নতুন বছর, কিছু পুরোনো স্মৃতি<br>আর তোমার জন্য কিছু না বলা কথা...</p>
+ <div class="count" id="countdown">11:59:54</div>
+ <p>A beautiful beginning is coming...</p>
+ <p class="small">Happy New Year 2027 ♡</p>
+ <p class="small">সাউন্ড চালু করতে একবার স্ক্রিনে ট্যাপ করো</p>
 </section>
 
-<section class="page" id="p2">
-  <h2>HAPPY NEW YEAR</h2>
-  <h1 class="reveal"><span>A</span><span style="animation-delay:.3s">S</span><span style="animation-delay:.6s">H</span><span style="animation-delay:.9s">A</span></h1>
-  <p class="sub" id="hint">Open Your Little Surprise...</p>
-  <button class="env" id="env" aria-label="খাম খুলুন"><i class="paper"></i><i class="front"></i><i class="flap"></i><i class="seal">♥</i></button>
-  <div class="letter hide" id="l1"></div>
-  <button id="voice">🎙 HEAR MY VOICE</button>
-  <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <p class="sub" id="vmsg"></p>
-  <button data-go="p3">Secret Memories →</button>
+<section class="page" id="envelopePage">
+ <h1>For You, Asha ❤️</h1>
+ <p>তোমার জন্য ছোট্ট একটি চিঠি...</p>
+ <div class="envelope" onclick="openEnvelope()"></div>
+ <p>চিঠিটি খুলতে খামটিতে স্পর্শ করো</p>
 </section>
 
-<section class="page" id="p3">
-  <h2>SECRET MEMORIES</h2>
-  <p class="sub">Some memories are meant to stay forever...</p>
-  <form id="lock"><div id="icon">🔒</div><input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Password"><button>Unlock</button><p id="msg"></p></form>
-  <div class="hide" id="gal" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px">
-    <div class="frame"><img id="img" alt="স্মৃতি"><p id="none" class="hide">এই ছবিটি এখনও যোগ করা হয়নি।</p></div>
-    <p class="serif" id="cap"></p><p class="sub" id="count"></p>
-    <div class="row"><button id="prev">‹ PREVIOUS</button><button id="slide">▶ SLIDESHOW</button><button id="next">NEXT ›</button></div>
-    <button data-go="p4">Midnight Cake →</button>
+<section class="page" id="letterPage">
+ <div class="letter-stage">
+  <div class="letter-paper">
+   <div class="letter-heading">প্রিয় আশা, ❤️</div>
+   <div class="letter-body">
+    <span id="letterText"></span><span id="writingPen">✒️</span>
+   </div>
   </div>
-  <button data-go="p2">← Back</button>
+  <div class="message-count" id="letterNumber">Message 1 / 4</div>
+ </div>
 </section>
 
-<section class="page" id="p4">
-  <h2>A LITTLE CELEBRATION FOR YOU</h2>
-  <p>HAPPY NEW YEAR ASHA</p>
-  <div class="stage"><div class="cake" id="cake">
-    <div class="f" style="transform:translateZ(110px)"></div><div class="f" style="transform:rotateY(180deg) translateZ(110px)"></div>
-    <div class="f" style="transform:rotateY(90deg) translateZ(110px)"></div><div class="f" style="transform:rotateY(-90deg) translateZ(110px)"></div>
-    <div class="top">HAPPY<br>NEW YEAR<br>ASHA</div>
-    <div class="c" style="transform:translate3d(-80px,0,-72px)"></div><div class="c" style="transform:translate3d(-40px,0,-72px)"></div><div class="c" style="transform:translate3d(0,0,-72px)"></div><div class="c" style="transform:translate3d(40px,0,-72px)"></div><div class="c" style="transform:translate3d(80px,0,-72px)"></div>
-  </div></div>
-  <p class="serif hide" id="wish">May your new year be filled with happiness, peace and beautiful moments.</p>
-  <button id="blow">🌬 BLOW THE CANDLES</button>
-  <div class="row"><button data-go="p3">← Back</button><button data-go="p5">One Last Thing →</button></div>
+<section class="page" id="lockPage">
+ <div class="glass">
+  <div class="heart">🔐</div>
+  <h2>One Little Secret</h2>
+  <p>স্মৃতিগুলো দেখতে ছোট্ট পাসওয়ার্ডটি দাও।</p>
+  <br>
+  <input type="password" id="password" placeholder="Password">
+  <br><br>
+  <button onclick="unlock()">Unlock ❤️</button>
+  <p id="lockMessage"></p>
+ </div>
 </section>
 
-<section class="page" id="p5">
-  <h2>ONE LAST THING...</h2>
-  <p class="sub">Before You Go...</p>
-  <button id="read">READ MY LAST LETTER</button>
-  <div class="letter hide" id="l2"></div>
-  <button class="hide" id="skip">Skip typing</button>
-  <h2 class="hide" id="e1">Some Memories Never Fade...</h2>
-  <p class="serif hide" id="e2">With Love &amp; A Silent Pain...</p>
-  <p class="hide" id="e3">Happy New Year, Asha.</p>
-  <div class="row"><button data-go="p4">← Back</button><button id="again">↻ Restart</button></div>
+<section class="page" id="memoryPage">
+ <div class="heart">📸</div>
+ <h1>Some Old Memories</h1>
+ <p>কিছু মুহূর্ত কখনো পুরোনো হয় না।</p>
+ <button onclick="showPhoto(0)">Let's Remember ❤️</button>
 </section>
 
-<div id="bar">
-  <div><button id="play">♫ Play</button><button id="mute">🔊</button><input id="vol" type="range" min="0" max="100" value="50" aria-label="Volume"></div>
-  <div><span id="track">Music বন্ধ</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Progress"><span id="time">0:00</span></div>
-</div>
+<section class="page" id="photosPage">
+ <h1>Our Memories</h1>
+ <img id="memoryPhoto" class="photo" src="asha_1.jpg" alt="Memory">
+ <p id="photoCaption" class="photo-caption"></p>
+ <button onclick="previousPhoto()">Previous</button>
+ <button onclick="nextPhoto()">Next ❤️</button>
+ <p class="small" id="photoNumber"></p>
+</section>
+
+<section class="page" id="cakePage">
+ <h1>A Sweet Beginning 🎂</h1>
+ <p>তোমার জন্য একটি বিশেষ কেক...</p>
+
+ <div class="cake-area">
+  <div class="cake-plate"></div>
+  <div class="cake-body"></div>
+  <div class="cake-middle"></div>
+  <div class="cake-top"></div>
+  <div class="chocolate-top"></div>
+
+  <div class="choc-drip">
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span><span></span>
+   <span></span><span></span><span></span>
+  </div>
+
+  <div class="cake-cream">
+   <div class="cream"></div><div class="cream"></div>
+   <div class="cream"></div><div class="cream"></div>
+   <div class="cream"></div><div class="cream"></div>
+  </div>
+
+  <div class="berry" style="left:19%;bottom:220px"></div>
+  <div class="berry" style="left:32%;bottom:229px"></div>
+  <div class="berry" style="left:66%;bottom:225px"></div>
+  <div class="berry" style="left:77%;bottom:215px"></div>
+
+  <div class="cake-plaque">Happy New Year<br>Asha ❤️</div>
+
+  <div class="candles">
+   <div class="candle"><div class="flame"></div></div>
+   <div class="candle"><div class="flame"></div></div>
+   <div class="candle"><div class="flame"></div></div>
+  </div>
+ </div>
+
+ <button id="blowButton" onclick="blowCandles()">Blow the Candles 🕯️</button>
+ <p class="small">Make a wish... ❤️</p>
+</section>
+
+<section class="page" id="handPage">
+ <h1>A Letter From My Heart</h1>
+ <div class="paper"><p id="handText"></p></div>
+</section>
+
+<section class="page" id="questionPage">
+ <div class="glass">
+  <div class="heart">💗</div>
+  <h1>One Last Thing...</h1>
+  <p>নতুন বছরে কিছু সুন্দর স্মৃতি তৈরি করার সুযোগ কি থাকবে?</p>
+  <button onclick="answer('yes')">Yes ❤️</button>
+  <button onclick="answer('maybe')">Maybe 🥺</button>
+  <p id="answerText"></p>
+ </div>
+</section>
+
+<section class="page" id="finalPage">
+ <div class="heart">❤️‍🩹</div>
+ <h1>Happy New Year 2027</h1>
+ <p style="font-size:22px;color:#ffc0d8;margin:20px 0">অনেক ভালোবাসি তোমায়, বিলাই। ❤️</p>
+ <p>নতুন বছর তোমার জীবনে বয়ে আনুক<br>অনেক হাসি, শান্তি আর সুন্দর মুহূর্ত।</p>
+ <br>
+ <p><i>A boy with a big heart, but a silent pain.</i></p>
+ <br>
+ <button onclick="goHome()">Back to Home</button>
+</section>
 
 <script>
-"use strict";
-const PHOTOS = [
- ["photo1.jpg","কিছু মুহূর্ত কখনো পুরোনো হয় না..."],
- ["photo2.jpg","একটা ছবি, হাজারটা স্মৃতি।"],
- ["photo3.jpg","সময় চলে যায়, কিন্তু কিছু অনুভূতি থেকে যায়।"],
- ["photo4.jpg","সেদিনের রংগুলো আজও ফিকে হয়নি।"],
- ["photo5.jpg","ছোট্ট একটা মুহূর্ত, অনেক বড় একটা স্মৃতি।"],
- ["photo6.jpg","হয়তো মুহূর্তগুলো আর ফিরে আসবে না, তবুও স্মৃতিগুলো রয়ে যাবে।"],
- ["photo7.jpg","Some memories never fade..."]
+const pages=document.querySelectorAll('.page');
+let currentPage='home';
+let audioContext=null,audioUnlocked=false;
+let photoIndex=0,letterIndex=0;
+let handTimer=null,typingTimer=null,messageTimer=null,countdownTimer=null;
+
+function show(id){
+ pages.forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ currentPage=id;
+ window.scrollTo(0,0);
+}
+
+function makePetal(){
+ const p=document.createElement('span');
+ p.className='petal';
+ p.textContent=['🌸','♡','✿'][Math.floor(Math.random()*3)];
+ p.style.left=Math.random()*100+'%';
+ p.style.fontSize=(12+Math.random()*15)+'px';
+ p.style.animationDuration=(5+Math.random()*7)+'s';
+ document.getElementById('petals').appendChild(p);
+ setTimeout(()=>p.remove(),13000);
+}
+setInterval(makePetal,550);
+
+// AUDIO
+function unlockAudio(){
+ if(audioUnlocked)return;
+ try{
+  audioContext=new(window.AudioContext||window.webkitAudioContext)();
+  audioContext.resume().then(()=>{
+   audioUnlocked=true;
+   beep(800,.12);
+  });
+ }catch(e){}
+}
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+
+function beep(freq=700,duration=.12){
+ if(!audioContext||!audioUnlocked)return;
+ try{
+  const o=audioContext.createOscillator(),g=audioContext.createGain();
+  o.type='sine';o.frequency.value=freq;
+  g.gain.setValueAtTime(.0001,audioContext.currentTime);
+  g.gain.exponentialRampToValueAtTime(.09,audioContext.currentTime+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+duration);
+  o.connect(g);g.connect(audioContext.destination);
+  o.start();o.stop(audioContext.currentTime+duration+.03);
+ }catch(e){}
+}
+function speak(message){
+ if(!('speechSynthesis'in window))return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(message);
+ u.lang='en-US';u.rate=.85;u.pitch=1.12;
+ speechSynthesis.speak(u);
+}
+
+// COUNTDOWN - SIX SECONDS, NO REAL CLOCK WAIT
+function startCountdown(){
+ clearInterval(countdownTimer);
+ let n=54;
+ const el=document.getElementById('countdown');
+ el.textContent='11:59:54';
+ countdownTimer=setInterval(()=>{
+  n++;
+  if(n<=59){
+   el.textContent='11:59:'+String(n).padStart(2,'0');
+   beep(n===59?1000:700,.12);
+  }else{
+   clearInterval(countdownTimer);
+   el.textContent='12:00:00';
+   beep(1100,.4);
+   fireworks(5);
+   setTimeout(()=>show('envelopePage'),1300);
+  }
+ },1000);
+}
+startCountdown();
+
+// LETTER MESSAGES - EACH WRITES IN ABOUT 5 SECONDS
+const letters=[
+ 'নতুন বছরের প্রথম মুহূর্তে তোমাকে জানাই অনেক অনেক শুভেচ্ছা। ❤️',
+ 'জীবনে কিছু মানুষ আর কিছু স্মৃতি সবসময়ই বিশেষ হয়ে থাকে।',
+ 'তোমার প্রতিটি দিন সুন্দর হোক, প্রতিটি স্বপ্ন পূরণ হোক।',
+ 'যেখানেই থাকো, ভালো থেকো। তোমার হাসিটা যেন কখনো হারিয়ে না যায়। ❤️‍🩹'
 ];
-const L1 = "প্রিয় আশা,\n\nনতুন বছরের শুরুতে তোমার জন্য ছোট্ট একটা সারপ্রাইজ।\n\nজানি না, এই মুহূর্তে তুমি কেমন আছো।\nতবে নতুন বছরের প্রতিটি দিন তোমার জীবনে সুন্দর কিছু নিয়ে আসুক।\n\nতোমার হাসিটা যেন সবসময় এমনই সুন্দর থাকে।\n\nHappy New Year, Asha.";
-const L2 = "আচ্ছা বউরানি, তোমার কী মনে আছে?\n\nআগামী বছর এই সময়টায় তোমাকে আমি উইশ করব, এমন একটা মুহূর্তের কথা ভেবেছিলাম।\n\nকিন্তু ভাগ্যের কী পরিহাস, এ বছর তুমি আর আমার পাশে নেই।\n\nসময় বদলে গেছে, বছর বদলে গেছে, অনেক কিছুই বদলে গেছে।\n\nতবুও কিছু স্মৃতি আছে, যেগুলো চাইলেই ভুলে থাকা যায় না।\n\nহয়তো আজ আর আগের মতো কথা হয় না, আগের মতো পাশে থাকা হয় না।\n\nতবুও তোমার জন্য নতুন বছরের শুভকামনা রইল।\n\nভালো থেকো, বউরানি।";
 
-const $ = id => document.getElementById(id);
-const show = (id, on = true) => $(id).classList.toggle("hide", !on);
-let page = "p1", busy = false;
+function openEnvelope(){
+ unlockAudio();
+ beep(850,.2);
+ speak('Happy New Year Asha!');
+ letterIndex=0;
+ show('letterPage');
+ showLetter();
+}
+function showLetter(){
+ clearInterval(typingTimer);
+ clearTimeout(messageTimer);
+ if(letterIndex>=letters.length){show('lockPage');return;}
 
-/* ---------- sound ---------- */
-let ac, master, muted = false;
-const level = () => $("vol").value / 100;
-function audio(){
-  const C = window.AudioContext || window.webkitAudioContext;
-  if (!C) return false;
-  if (!ac){ ac = new C(); master = ac.createGain(); master.connect(ac.destination); }
-  ac.resume(); applyVol(); return true;
-}
-function tone(f, delay, len, gain){
-  if (!ac) return;
-  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
-  o.frequency.value = f; g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(gain, t + .015);
-  g.gain.exponentialRampToValueAtTime(.0001, t + len);
-  o.connect(g); g.connect(master); o.start(t); o.stop(t + len);
-}
-const bell = (d, len) => [[220,.08],[440,.25],[880,.09],[1214,.03]].forEach(p => tone(p[0], d, len, p[1]));
-function noise(len, freq, gain){
-  if (!ac) return;
-  const b = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate), a = b.getChannelData(0);
-  for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length);
-  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = b; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = gain;
-  s.connect(f); f.connect(g); g.connect(master); s.start();
-}
+ const text=document.getElementById('letterText');
+ const pen=document.getElementById('writingPen');
+ text.textContent='';
+ pen.style.display='inline-block';
+ document.getElementById('letterNumber').textContent=
+ 'Message '+(letterIndex+1)+' / '+letters.length;
 
-/* ---------- music: music.mp3, না থাকলে হালকা সুর ---------- */
-const song = new Audio("music.mp3"); song.loop = true;
-const voice = new Audio("voice.mp3");
-let playing = false, synth = 0, noSong = false;
-function applyVol(){
-  const v = muted ? 0 : level();
-  if (master) master.gain.value = v;
-  song.volume = voice.paused ? v : v * .2;
-  voice.volume = v;
-}
-const melody = () => [261.6,329.6,392,493.9,392,329.6].forEach((f, i) => tone(f, i * .8, 2, .06));
-function useSynth(){
-  noSong = true; clearInterval(synth);
-  if (!playing) return;
-  $("track").textContent = "হালকা সুর"; melody(); synth = setInterval(melody, 4800);
-}
-function setMusic(on){
-  playing = on; $("play").textContent = on ? "❚❚ Pause" : "♫ Play";
-  clearInterval(synth);
-  if (!on){ song.pause(); $("track").textContent = "Music থেমে আছে"; return; }
-  audio(); $("track").textContent = "Playing";
-  if (noSong) useSynth(); else song.play().catch(() => { if (playing) useSynth(); });
-}
-$("play").onclick = () => setMusic(!playing);
-$("vol").oninput = applyVol;
-$("mute").onclick = () => { muted = !muted; $("mute").textContent = muted ? "🔇" : "🔊"; applyVol(); };
-const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-song.ontimeupdate = () => {
-  if (!song.duration) return;
-  $("seek").value = song.currentTime / song.duration * 100;
-  $("time").textContent = mmss(song.currentTime) + " / " + mmss(song.duration);
-};
-$("seek").oninput = () => { if (song.duration) song.currentTime = $("seek").value / 100 * song.duration; };
+ const msg=letters[letterIndex];
+ let i=0;
+ const delay=5000/msg.length;
 
-/* ---------- voice ---------- */
-function voiceUI(on){
-  $("wave").classList.toggle("on", on);
-  $("voice").textContent = on ? "❚❚ PAUSE VOICE" : "🎙 HEAR MY VOICE";
-  applyVol();
-}
-voice.onplay = () => voiceUI(true);
-voice.onpause = voice.onended = () => voiceUI(false);
-$("voice").onclick = () => {
-  audio();
-  if (!voice.paused) return voice.pause();
-  voice.play().catch(() => {
-    $("vmsg").textContent = "আসল রেকর্ডিং (voice.mp3) এখনও যোগ হয়নি। এটা ফোনের কৃত্রিম কণ্ঠ।";
-    if (!window.speechSynthesis) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance("Happy New Year Asha");
-    u.lang = "en-US"; u.rate = .8; u.volume = muted ? 0 : level();
-    u.onstart = () => $("wave").classList.add("on");
-    u.onend = u.onerror = () => $("wave").classList.remove("on");
-    speechSynthesis.speak(u);
-  });
-};
-
-/* ---------- pages ---------- */
-function go(id){
-  if (busy || id === page) return;
-  busy = true; finishTyping(); stopSlides(); voice.pause();
-  if (window.speechSynthesis) speechSynthesis.cancel();
-  $(page).classList.add("leave"); $("flash").style.opacity = .8;
-  setTimeout(() => {
-    $(page).classList.remove("on", "leave"); $(id).classList.add("on");
-    page = id; busy = false; scrollTo(0, 0); $("flash").style.opacity = 0;
-    Array.from($("dots").children).forEach((d, i) => d.classList.toggle("on", i < Number(id[1])));
-  }, 650);
-}
-document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
-
-/* ---------- countdown ---------- */
-$("start").onclick = () => {
-  show("start", false); audio();
-  const begin = performance.now(); let last = -1;
-  (function step(now){
-    const left = Math.max(0, 6 - Math.floor(Math.max(0, now - begin) / 1000));
-    if (left !== last){
-      last = left;
-      const n = $("num"); n.textContent = "00:0" + left;
-      n.classList.remove("pop"); void n.offsetWidth;
-      if (left){ n.classList.add("pop"); bell(0, .9); }
-      else { bell(0, .42); bell(.45, .9); party(4); $("flash").style.opacity = 1; setTimeout(() => { show("dots"); go("p2"); }, 1200); }
+ typingTimer=setInterval(()=>{
+  if(currentPage!=='letterPage'){clearInterval(typingTimer);return;}
+  text.textContent+=msg.charAt(i);
+  i++;
+  if(i>=msg.length){
+   clearInterval(typingTimer);
+   pen.style.display='none';
+   messageTimer=setTimeout(()=>{
+    if(currentPage==='letterPage'){
+     letterIndex++;
+     showLetter();
     }
-    if (left) requestAnimationFrame(step);
-  })(begin);
-};
-
-/* ---------- typing ---------- */
-let typer = 0, finishFn = null;
-function finishTyping(){ if (finishFn) finishFn(); }
-function type(el, text, speed, done){
-  finishTyping();
-  const a = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter("bn").segment(text), s => s.segment) : Array.from(text);
-  let i = 0; el.textContent = ""; el.classList.remove("hide");
-  finishFn = () => { clearInterval(typer); finishFn = null; el.textContent = text; if (done) done(); };
-  typer = setInterval(() => { el.textContent += a[i++]; if (i >= a.length) finishTyping(); }, speed);
-}
-$("env").onclick = () => {
-  if ($("env").classList.contains("open")) return;
-  audio(); noise(.5, 1800, .25);
-  $("env").classList.add("open"); $("hint").textContent = "";
-  setTimeout(() => { if (page === "p2") type($("l1"), L1, 55); else { $("l1").textContent = L1; show("l1"); } }, 2200);
-};
-
-/* ---------- memories ---------- */
-let idx = 0, slides = 0;
-$("lock").onsubmit = e => {
-  e.preventDefault();
-  const box = $("lock");
-  if (box.classList.contains("ok")) return;
-  if ($("pw").value !== "2766"){
-    box.classList.remove("no"); void box.offsetWidth; box.classList.add("no");
-    $("msg").textContent = "পাসওয়ার্ডটি মেলেনি, আবার চেষ্টা করো"; $("pw").value = ""; return;
+   },1200);
   }
-  audio(); tone(660, 0, .3, .12); tone(990, .18, .6, .12);
-  box.classList.add("ok"); $("icon").textContent = "🔓"; $("msg").textContent = ""; $("pw").blur();
-  setTimeout(() => { show("lock", false); show("gal"); view(0); }, 1200);
-};
-function view(i){
-  idx = (i + PHOTOS.length) % PHOTOS.length;
-  const img = $("img");
-  img.classList.remove("show", "hide"); show("none", false);
-  img.onload = () => setTimeout(() => img.classList.add("show"), 60);
-  img.onerror = () => { img.classList.add("hide"); show("none"); };
-  img.removeAttribute("src"); img.src = PHOTOS[idx][0];
-  $("cap").textContent = PHOTOS[idx][1];
-  $("count").textContent = (idx + 1) + " / " + PHOTOS.length;
+ },delay);
 }
-function stopSlides(){ clearInterval(slides); slides = 0; $("slide").textContent = "▶ SLIDESHOW"; }
-$("slide").onclick = () => {
-  if (slides) return stopSlides();
-  $("slide").textContent = "❚❚ PAUSE"; slides = setInterval(() => view(idx + 1), 5000);
-};
-$("prev").onclick = () => view(idx - 1);
-$("next").onclick = () => view(idx + 1);
 
-/* ---------- cake ---------- */
-$("blow").onclick = () => {
-  const c = $("cake");
-  if (c.classList.contains("out")){
-    c.classList.remove("out"); show("wish", false); $("blow").textContent = "🌬 BLOW THE CANDLES"; return;
+// PASSWORD
+function unlock(){
+ if(document.getElementById('password').value==='2766'){
+  document.getElementById('lockMessage').textContent='Unlocked! ❤️';
+  show('memoryPage');
+ }else{
+  document.getElementById('lockMessage').textContent='ভুল পাসওয়ার্ড! আবার চেষ্টা করো।';
+ }
+}
+
+// PHOTOS
+const photos=[
+ ['asha_1.jpg','কিছু মুহূর্ত সত্যিই বিশেষ ❤️'],
+ ['asha_2.png','স্মৃতির পাতায় কিছু সুন্দর ছবি...'],
+ ['asha_3.jpg','কিছু ছবি অনেক কথা বলে।'],
+ ['asha_4.jpg','সময় চলে যায়, স্মৃতি থেকে যায়।'],
+ ['asha_5.png','কিছু মুহূর্ত মন ছুঁয়ে যায়।'],
+ ['asha_6.jpg','স্মৃতিগুলো সবসময় সুন্দর থাকুক। ❤️']
+];
+function showPhoto(i){photoIndex=i;show('photosPage');updatePhoto()}
+function updatePhoto(){
+ document.getElementById('memoryPhoto').src=photos[photoIndex][0];
+ document.getElementById('photoCaption').textContent=photos[photoIndex][1];
+ document.getElementById('photoNumber').textContent=(photoIndex+1)+' / '+photos.length;
+}
+function nextPhoto(){
+ if(photoIndex<photos.length-1){photoIndex++;updatePhoto()}
+ else{show('cakePage');speak('Happy New Year Asha!')}
+}
+function previousPhoto(){if(photoIndex>0){photoIndex--;updatePhoto()}}
+
+// FIREWORKS
+const canvas=document.getElementById('fireworks');
+const ctx=canvas.getContext('2d');
+let particles=[],rockets=[],drawing=false;
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();window.addEventListener('resize',resize);
+
+function fireworkSound(){
+ if(!audioContext||!audioUnlocked)return;
+ const now=audioContext.currentTime;
+ const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(100,now);
+ osc.frequency.exponentialRampToValueAtTime(35,now+.4);
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(.25,now+.02);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+.5);
+ osc.connect(gain);gain.connect(audioContext.destination);
+ osc.start();osc.stop(now+.52);
+
+ const size=Math.floor(audioContext.sampleRate*.3);
+ const buffer=audioContext.createBuffer(1,size,audioContext.sampleRate);
+ const data=buffer.getChannelData(0);
+ for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*(1-i/size);
+ const source=audioContext.createBufferSource(),g=audioContext.createGain();
+ const filter=audioContext.createBiquadFilter();
+ source.buffer=buffer;filter.type='highpass';filter.frequency.value=1200;
+ g.gain.setValueAtTime(.0001,now);
+ g.gain.exponentialRampToValueAtTime(.18,now+.02);
+ g.gain.exponentialRampToValueAtTime(.0001,now+.3);
+ source.connect(filter);filter.connect(g);g.connect(audioContext.destination);
+ source.start();source.stop(now+.32);
+}
+function launchRocket(x,y){
+ rockets.push({x,y:innerHeight+10,target:y,vy:-8-Math.random()*2,vx:(Math.random()-.5),trail:[],color:['#ffd36a','#ff8eb7','#b5e8ff','#e5b5ff'][Math.floor(Math.random()*4)]});
+}
+function explode(r){
+ for(let i=0;i<115;i++){
+  const a=Math.PI*2*i/115+Math.random()*.08;
+  const s=1.4+Math.random()*4;
+  particles.push({x:r.x,y:r.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:85+Math.random()*35,color:Math.random()>.15?r.color:'#fff5d9',size:1+Math.random()*2});
+ }
+ fireworkSound();
+}
+function fireworks(amount=4){
+ for(let i=0;i<amount;i++){
+  const x=innerWidth*(.12+Math.random()*.76);
+  const y=innerHeight*(.15+Math.random()*.43);
+  setTimeout(()=>launchRocket(x,y),i*350);
+ }
+ if(!drawing){drawing=true;requestAnimationFrame(drawFireworks)}
+}
+function drawFireworks(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ rockets.forEach(r=>{
+  r.trail.push({x:r.x,y:r.y});
+  if(r.trail.length>7)r.trail.shift();
+  r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
+  ctx.beginPath();
+  r.trail.forEach((t,i)=>i?ctx.lineTo(t.x,t.y):ctx.moveTo(t.x,t.y));
+  ctx.strokeStyle=r.color;ctx.lineWidth=2;ctx.stroke();
+  if(r.y<=r.target||r.vy>=-1){explode(r);r.done=true}
+ });
+ rockets=rockets.filter(r=>!r.done);
+
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life--;
+  ctx.globalAlpha=Math.max(0,p.life/110);
+  ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.fill();
+ });
+ ctx.globalAlpha=1;ctx.shadowBlur=0;
+ particles=particles.filter(p=>p.life>0);
+ if(rockets.length||particles.length)requestAnimationFrame(drawFireworks);
+ else drawing=false;
+}
+
+// BLOW CANDLES
+function blowCandles(){
+ unlockAudio();
+ const btn=document.getElementById('blowButton');
+ if(btn.disabled)return;
+ btn.disabled=true;btn.textContent='Whoooosh... 💨';
+
+ if(audioContext&&audioUnlocked){
+  const now=audioContext.currentTime;
+  const size=audioContext.sampleRate*.7;
+  const buffer=audioContext.createBuffer(1,size,audioContext.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<size;i++)data[i]=(Math.random()*2-1)*.3;
+  const src=audioContext.createBufferSource(),g=audioContext.createGain();
+  src.buffer=buffer;g.gain.setValueAtTime(.0001,now);
+  g.gain.linearRampToValueAtTime(.13,now+.1);
+  g.gain.linearRampToValueAtTime(.0001,now+.65);
+  src.connect(g);g.connect(audioContext.destination);src.start();src.stop(now+.7);
+ }
+ document.querySelectorAll('.candle').forEach((c,i)=>setTimeout(()=>c.classList.add('off'),i*250));
+ setTimeout(()=>{fireworks(7);speak('Happy New Year Asha!')},900);
+ setTimeout(()=>{show('handPage');startHandLetter()},5000);
+}
+
+// HANDWRITTEN FINAL LETTER
+const handMessage=
+'প্রিয় আশা,\n\nনতুন বছরের এই সুন্দর মুহূর্তে তোমার জন্য রইল আমার অনেক অনেক শুভকামনা। জীবনের প্রতিটি দিন তোমার জন্য সুন্দর হোক। তোমার মুখের হাসি অটুট থাকুক। কিছু স্মৃতি হয়তো কখনো ভোলা যায় না, কিছু অনুভূতি হয়তো ভাষায় প্রকাশ করা যায় না। তবুও চাই, তুমি সবসময় ভালো থাকো।\n\nইতি,\nএকটি নীরব হৃদয় ❤️';
+
+function startHandLetter(){
+ const el=document.getElementById('handText');
+ el.textContent='';let i=0;clearInterval(handTimer);
+ handTimer=setInterval(()=>{
+  if(currentPage!=='handPage'){clearInterval(handTimer);return}
+  el.textContent+=handMessage.charAt(i++);
+  if(i>=handMessage.length){
+   clearInterval(handTimer);
+   setTimeout(()=>{if(currentPage==='handPage')show('questionPage')},2500);
   }
-  if (c.classList.contains("puff")) return;
-  audio(); noise(1.2, 700, .5); c.classList.add("puff");
-  setTimeout(() => {
-    c.classList.remove("puff"); c.classList.add("out"); show("wish");
-    $("blow").textContent = "↻ REPLAY"; party(8);
-    [523,659,784,1047].forEach((f, i) => tone(f, i * .14, .8, .1));
-    for (let i = 1; i < 5; i++) setTimeout(() => noise(.35, 2500, .15), i * 500);
-  }, 1100);
-};
-
-/* ---------- final ---------- */
-$("read").onclick = () => {
-  show("read", false); show("skip");
-  type($("l2"), L2, 80, () => {
-    show("skip", false); show("e1");
-    setTimeout(() => show("e2"), 2500);
-    setTimeout(() => show("e3"), 6000);
-  });
-};
-$("skip").onclick = finishTyping;
-$("again").onclick = () => location.reload();
-
-/* ---------- sky ---------- */
-const cv = $("cv"), x = cv.getContext("2d");
-let W, H, sparks = [];
-function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
-addEventListener("resize", size); size();
-const R = n => Math.random() * n;
-const stars = Array.from({length: 80}, () => [R(1), R(1), R(1.3) + .3, R(6)]);
-const drift = Array.from({length: 26}, (_, i) => ({x: R(1), y: R(1), v: .0003 + R(.0007), p: R(6), k: i % 3}));
-function party(n){
-  for (let b = 0; b < n; b++) setTimeout(() => {
-    const cx = W * (.15 + R(.7)), cy = H * (.1 + R(.35));
-    for (let i = 0; i < 42; i++){
-      const a = R(6.28), s = 1 + R(3.5);
-      sparks.push({x: cx, y: cy, dx: Math.cos(a) * s, dy: Math.sin(a) * s, l: 1, c: ["#F4D59A","#E9A9C7","#8D5BCE"][(b + (i % 5 ? 0 : 1)) % 3]});
-    }
-  }, b * 350);
+ },45);
 }
-(function draw(t){
-  t = t || 0; x.clearRect(0, 0, W, H); x.fillStyle = "#fff";
-  stars.forEach(s => { x.globalAlpha = .35 + .3 * Math.sin(t / 700 + s[3]); x.fillRect(s[0] * W, s[1] * H, s[2] * 1.5, s[2] * 1.5); });
-  drift.forEach(d => {
-    const petal = page === "p2" && d.k === 1;
-    d.y += petal ? d.v * 2 : -d.v; if (d.y > 1.05) d.y = -.05; if (d.y < -.05) d.y = 1.05;
-    const px = d.x * W + Math.sin(t / 1400 + d.p) * 18, py = d.y * H;
-    x.globalAlpha = .45; x.fillStyle = d.k === 1 ? "#E9A9C7" : "#F4D59A";
-    if (petal){ x.beginPath(); x.ellipse(px, py, 8, 4.5, t / 900 + d.p, 0, 6.3); x.fill(); }
-    else if (d.k === 2 && page !== "p5"){ x.font = "13px serif"; x.fillText("♥", px, py); }
-    else { x.beginPath(); x.arc(px, py, 1.8, 0, 6.3); x.fill(); }
-  });
-  sparks.forEach(s => { s.x += s.dx; s.y += s.dy; s.dy += .035; s.l -= .011; x.globalAlpha = Math.max(0, s.l); x.fillStyle = s.c; x.fillRect(s.x, s.y, 3, 4); });
-  sparks = sparks.filter(s => s.l > 0); x.globalAlpha = 1;
-  requestAnimationFrame(draw);
-})();
+
+// QUESTION
+function answer(type){
+ document.getElementById('answerText').textContent=
+ type==='yes'?'তাহলে নতুন বছরে কিছু সুন্দর স্মৃতি তৈরি হোক। ❤️':
+ 'কোনো তাড়া নেই। সময়ের কাছে কিছু সুন্দর মুহূর্ত রেখে দিলাম। ❤️‍🩹';
+ setTimeout(()=>{if(currentPage==='questionPage')show('finalPage')},3500);
+}
+
+// HOME
+function goHome(){
+ clearInterval(countdownTimer);
+ clearInterval(handTimer);
+ clearInterval(typingTimer);
+ clearTimeout(messageTimer);
+ letterIndex=0;
+ show('home');
+ startCountdown();
+}
 </script>
 </body>
 </html>
