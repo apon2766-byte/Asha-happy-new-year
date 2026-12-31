@@ -4,315 +4,381 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#080812">
-<title>ASHA — A MIDNIGHT MEMORY | NEW YEAR 2027</title>
+<title>ASHA — A MIDNIGHT MEMORY</title>
 <style>
-:root{--bg:#080812;--deep:#21143B;--violet:#8D5BCE;--rose:#E9A9C7;--gold:#F4D59A;--ink:#f6eefa}
+:root{--bg:#080812;--deep:#21143B;--vio:#8D5BCE;--rose:#E9A9C7;--gold:#F4D59A;--ink:#F8F0F5;--sub:#B9AFC7}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(ellipse at 50% 0,var(--deep),var(--bg) 70%) fixed var(--bg);color:var(--ink);font-family:"Noto Serif Bengali",Georgia,serif;min-height:100vh;overflow-x:hidden;text-align:center;line-height:1.7}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.page{display:none;position:relative;z-index:1;min-height:100vh;padding:48px 18px 110px;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-.page.on{display:flex;animation:in 1.1s ease}
-@keyframes in{from{opacity:0;transform:translateY(14px)}}
-h1,h2{font-family:Georgia,"Noto Serif",serif;font-weight:400;color:var(--gold);text-shadow:0 0 28px #f4d59a55;line-height:1.25}
-h1{font-size:clamp(34px,11vw,72px)}h2{font-size:clamp(24px,7vw,40px)}
-button{font:inherit;color:var(--ink);background:linear-gradient(135deg,#3b2466,#21143B);border:1px solid var(--rose);border-radius:40px;padding:10px 22px;cursor:pointer;box-shadow:0 0 18px #8d5bce55}
-button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--gold)}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali",system-ui,sans-serif;line-height:1.7;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.aura{position:fixed;inset:-20%;background:radial-gradient(circle at 25% 25%,#8D5BCE44,transparent 40%),radial-gradient(circle at 80% 70%,#21143B,transparent 45%);animation:aura 14s ease-in-out infinite alternate}
+@keyframes aura{to{transform:translate(6%,-4%) scale(1.1)}}
+.page{display:none;position:relative;z-index:1;min-height:100vh;padding:48px 18px 150px;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .6s,filter .6s,transform .6s}
+.page.on{display:flex;animation:in 1s ease}
+.page.leave{opacity:0;filter:blur(10px);transform:scale(1.06)}
+@keyframes in{from{opacity:0;filter:blur(8px);transform:scale(.95)}}
+h1,h2,.serif{font-family:"Noto Serif Bengali",Georgia,serif;font-weight:400;color:var(--gold);text-shadow:0 0 24px #f4d59a66;line-height:1.35}
+h1{font-size:clamp(34px,11vw,70px)}h2{font-size:clamp(24px,7vw,40px)}
+.sub{color:var(--sub)}
+button{font:inherit;color:var(--ink);background:#ffffff0f;border:1px solid var(--rose);border-radius:40px;padding:10px 20px;box-shadow:0 0 18px #8d5bce55;cursor:pointer}
+button:active{transform:scale(.96)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .hide{display:none!important}
-.clock{width:100%;max-width:440px;border:1px solid #e9a9c755;border-radius:220px 220px 16px 16px;padding:48px 8px 30px;background:#21143b99}
-.clock b{font:400 clamp(64px,22vw,120px) Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 30px #f4d59a66}
-.env{position:relative;width:min(300px,82vw);height:200px;margin-top:40px;perspective:900px;cursor:pointer;animation:float 4s ease-in-out infinite;background:#4a2d78;border:0;border-radius:8px;padding:0;box-shadow:0 20px 50px #000a}
-@keyframes float{50%{transform:translateY(-9px)}}
-.env i{position:absolute;left:0;right:0;top:0;bottom:0;display:block}
-.env .flap{background:linear-gradient(#b47fe6,#8D5BCE);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .9s,z-index 0s .5s;z-index:4}
-.env .front{background:linear-gradient(#6d45a8,#3b2466);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
-.env .paper{background:#fbeff4;top:12px;left:14px;right:14px;bottom:12px;z-index:2;transition:transform 1s .8s}
-.env .seal{z-index:5;top:100px;left:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--rose);color:#5a1d3d;font:24px/44px serif;font-style:normal;transition:opacity .3s}
-.env.open{animation:none}.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .paper{transform:translateY(-70px)}.env.open .seal{opacity:0}
-.letter{width:100%;max-width:520px;background:linear-gradient(#fff6f8,#f8e6ec);color:#3a1f3f;border-radius:6px;padding:26px 22px;text-align:left;white-space:pre-wrap;box-shadow:0 14px 40px #000a;min-height:80px;animation:in 1s}
-.lock{display:flex;flex-direction:column;align-items:center;gap:14px}
-.lock .icon{font-size:64px;transition:transform .8s}.lock.ok .icon{transform:rotateY(360deg) scale(1.4)}
-.lock input{font-size:28px;text-align:center;letter-spacing:12px;width:220px;padding:8px;border-radius:14px;border:1px solid var(--violet);background:#080812cc;color:var(--gold)}
-.lock.no{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.frame{width:100%;max-width:440px;height:56vh;border:1px solid var(--rose);border-radius:220px 220px 16px 16px;overflow:hidden;background:#0d0b1c;display:flex;align-items:center;justify-content:center;padding:14px}
-.frame img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity 1.2s,transform 7s linear;transform:scale(.9)}
-.frame img.show{opacity:1;transform:scale(1)}
-#cap{max-width:440px;min-height:58px;font-style:italic;color:var(--rose)}
-.line{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.line button{padding:2px 12px;font-size:13px;box-shadow:none;border-color:#8d5bce}
-.line button.act{background:var(--gold);color:var(--deep)}
-.stage{height:330px;width:100%;display:flex;align-items:center;justify-content:center;perspective:900px}
-.cake{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateY(20px) rotateX(-30deg) rotateY(-18deg)}
-.f{position:absolute;left:-110px;top:-45px;width:220px;height:90px;background:linear-gradient(#f3c4da 0 18%,#8D5BCE 19% 60%,#E9A9C7 61% 68%,#4b2b7c 69%);border:1px solid #f4d59a88}
-.top{position:absolute;left:-110px;top:-110px;width:220px;height:220px;transform:translateY(-45px) rotateX(90deg);background:radial-gradient(#fff3f8,#E9A9C7);border:6px double var(--gold);color:#4b1f55;display:flex;align-items:center;justify-content:center;font:bold 21px/1.6 Georgia,serif;padding-top:30px}
-.candle{position:absolute;left:-4px;top:-95px;width:8px;height:50px;background:repeating-linear-gradient(45deg,#fff 0 4px,var(--gold) 4px 8px)}
-.candle:after{content:"";position:absolute;left:-3px;top:-22px;width:14px;height:21px;border-radius:50% 50% 45% 45%;background:radial-gradient(at 50% 70%,#fff,#ffd36b 45%,#ff7a3d);box-shadow:0 0 22px 7px #ffb34788;animation:flick .25s infinite alternate}
-@keyframes flick{to{transform:scale(.85,1.12) rotate(4deg)}}
-.out .candle:after{animation:none;opacity:0;transition:opacity .8s;box-shadow:none}
-#p5{background:linear-gradient(#000000cc,#1a0c2eaa 60%,#3a1c3099)}
-#p5 .letter{background:#00000066;color:var(--ink);border:1px solid #e9a9c766}
-#end{font:italic clamp(24px,7vw,34px) Georgia,serif;color:var(--rose);animation:in 3s}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:#080812e6}
-.bar button{font-size:13px;padding:8px 12px}
-@media(prefers-reduced-motion:reduce){.env,.candle:after{animation:none}}
+#num{font-size:clamp(68px,24vw,150px);font-variant-numeric:tabular-nums}
+.pop{animation:pop 1s}
+@keyframes pop{0%{opacity:0;transform:scale(.7)}25%{opacity:1}80%{opacity:1}100%{opacity:.2;transform:scale(1.08)}}
+#flash{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(circle,#F4D59Acc,#8D5BCE66 35%,transparent 75%)}
+#dots{position:fixed;top:14px;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:8px}
+#dots i{width:22px;height:3px;border-radius:3px;background:#ffffff22}#dots i.on{background:var(--gold)}
+.reveal span{display:inline-block;animation:in 1s both;color:var(--rose)}
+.env{position:relative;width:min(290px,80vw);height:190px;margin-top:50px;perspective:900px;background:#2b1a4d;border:1px solid var(--rose);border-radius:8px;padding:0;transition:transform .5s}
+.env i{position:absolute;inset:0;display:block}
+.flap{background:linear-gradient(#5b3a8c,#3b2466);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .9s .4s,z-index 0s 1s;z-index:4}
+.front{background:linear-gradient(#3b2466,#170e2b);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:3}
+.env .paper{inset:12px;background:#fbeff4;z-index:2;transition:transform 1s 1.2s}
+.env .seal{inset:88px auto auto calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:var(--rose);color:#5a1d3d;font:24px/44px serif;z-index:5;transition:.4s}
+.env.open{transform:scale(1.06)}.env.open .flap{transform:rotateX(180deg);z-index:1}.env.open .paper{transform:translateY(-75px)}.env.open .seal{opacity:0;transform:scale(2) rotate(40deg)}
+.letter{width:100%;max-width:520px;padding:24px 20px;border-radius:12px;background:#ffffff0f;border:1px solid #ffffff1f;box-shadow:0 14px 40px #000a;text-align:left;white-space:pre-wrap;line-height:2;font-family:"Noto Serif Bengali",Georgia,serif;transform-origin:top;animation:unfold 1s}
+@keyframes unfold{from{opacity:0;transform:perspective(700px) rotateX(-75deg)}}
+.wave{display:flex;gap:4px;height:28px;align-items:center}
+.wave i{width:4px;height:6px;background:var(--rose);border-radius:4px}
+.wave.on i{animation:wv .6s infinite alternate}.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wv{to{height:28px}}
+input[type=range]{accent-color:var(--gold);min-width:0}
+#pw{font-size:26px;width:220px;text-align:center;letter-spacing:10px;padding:8px;border-radius:14px;border:1px solid var(--vio);background:#080812cc;color:var(--gold)}
+#lock{display:flex;flex-direction:column;align-items:center;gap:14px}
+#icon{font-size:60px;transition:transform .9s}#lock.ok #icon{transform:rotateY(360deg) scale(1.4)}
+#lock.no{animation:shake .4s}@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.frame{width:100%;max-width:440px;height:52vh;padding:12px;border:1px solid var(--rose);border-radius:200px 200px 16px 16px;box-shadow:0 0 40px #e9a9c744;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0d0b1c}
+.frame img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;filter:blur(8px);transform:scale(.9);transition:opacity 1s,filter 1s,transform 6s linear}
+.frame img.show{opacity:1;filter:none;transform:scale(1)}
+.stage{height:320px;width:100%;display:flex;align-items:center;justify-content:center;perspective:900px}
+.cake{position:relative;width:0;height:0;transform-style:preserve-3d;transform:translateY(30px) rotateX(-30deg) rotateY(-18deg)}
+.f{position:absolute;left:-110px;top:-45px;width:220px;height:90px;background:linear-gradient(#f8e6d8 0 18%,#3b2466 19% 62%,#E9A9C7 63% 70%,#21143B 71%);border:1px solid #f4d59a88}
+.top{position:absolute;left:-110px;top:-110px;width:220px;height:220px;transform:translateY(-45px) rotateX(90deg);background:radial-gradient(#fff7ee,#E9A9C7);border:6px double #c99b4a;color:#4b1f55;display:flex;align-items:center;justify-content:center;padding-top:30px;font:bold 21px/1.6 Georgia,serif}
+.c{position:absolute;left:-4px;top:-95px;width:8px;height:50px;background:repeating-linear-gradient(45deg,#fff 0 4px,var(--gold) 4px 8px)}
+.c:after,.c:before{content:"";position:absolute;left:-3px;top:-22px;width:14px;height:21px;border-radius:50%}
+.c:after{background:radial-gradient(at 50% 70%,#fff,#ffd36b 45%,#ff7a3d);box-shadow:0 0 22px 7px #ffb34788;animation:fl .25s infinite alternate}
+@keyframes fl{to{transform:scale(.85,1.12) rotate(5deg)}}
+.puff .c:after{animation-duration:.08s;transform:skewX(30deg)}
+.out .c:after{opacity:0;animation:none}
+.out .c:before{background:#ddd;filter:blur(4px);animation:smoke 2.5s forwards}
+@keyframes smoke{from{opacity:.7}to{opacity:0;transform:translate(10px,-60px) scale(2)}}
+.out .top{box-shadow:0 0 50px var(--gold)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0d0a1cee;border-top:1px solid #ffffff1f;padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:12px}
+#bar div{display:flex;gap:8px;align-items:center;justify-content:center}
+#bar button{padding:4px 12px}#seek{flex:1}
 </style>
 </head>
 <body>
-<canvas id="sky"></canvas>
+<div class="aura"></div><canvas id="cv"></canvas><div id="flash"></div>
+<div id="dots" class="hide"><i></i><i></i><i></i><i></i><i></i></div>
 
 <section class="page on" id="p1">
-  <h2>A Midnight Memory</h2>
-  <p id="status">নতুন বছর আসছে...</p>
-  <div class="clock"><b id="t">11:54</b></div>
+  <h2>Something Special Is Waiting For You...</h2>
+  <p class="sub">Just 6 Seconds...</p>
+  <div class="serif" id="num">00:06</div>
+  <button id="start">✨ START EXPERIENCE</button>
 </section>
 
 <section class="page" id="p2">
-  <h1>HAPPY NEW YEAR<br>ASHA</h1>
-  <button class="env" id="env" aria-label="খামটি খুলুন"><i class="paper"></i><i class="front"></i><i class="flap"></i><i class="seal">♥</i></button>
-  <p id="hint">খামটি খোলো</p>
+  <h2>HAPPY NEW YEAR</h2>
+  <h1 class="reveal"><span>A</span><span style="animation-delay:.3s">S</span><span style="animation-delay:.6s">H</span><span style="animation-delay:.9s">A</span></h1>
+  <p class="sub" id="hint">Open Your Little Surprise...</p>
+  <button class="env" id="env" aria-label="খাম খুলুন"><i class="paper"></i><i class="front"></i><i class="flap"></i><i class="seal">♥</i></button>
   <div class="letter hide" id="l1"></div>
-  <div class="row"><button id="voice">🔊 Play Voice</button><button data-go="p3">Secret Memories</button></div>
+  <button id="voice">🎙 HEAR MY VOICE</button>
+  <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="sub" id="vmsg"></p>
+  <button data-go="p3">Secret Memories →</button>
 </section>
 
 <section class="page" id="p3">
-  <h2>Secret Memories</h2>
-  <form class="lock" id="lock">
-    <div class="icon" id="icon">🔒</div>
-    <input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Password">
-    <button>Unlock</button><p id="msg">চার সংখ্যার পাসওয়ার্ড দাও</p>
-  </form>
-  <div class="hide" id="gallery" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px">
-    <div class="frame"><img id="photo" alt="Asha-র স্মৃতি"><p id="empty" class="hide">ছবিটি দেখানো যাচ্ছে না।</p></div>
-    <p id="cap"></p>
-    <div class="line" id="line"></div>
-    <div class="row"><button id="prev">‹ Previous</button><button id="play">▶ Slideshow</button><button id="next">Next ›</button></div>
-    <div class="row"><button data-go="p4">Midnight Cake</button></div>
+  <h2>SECRET MEMORIES</h2>
+  <p class="sub">Some memories are meant to stay forever...</p>
+  <form id="lock"><div id="icon">🔒</div><input id="pw" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Password"><button>Unlock</button><p id="msg"></p></form>
+  <div class="hide" id="gal" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px">
+    <div class="frame"><img id="img" alt="স্মৃতি"><p id="none" class="hide">এই ছবিটি এখনও যোগ করা হয়নি।</p></div>
+    <p class="serif" id="cap"></p><p class="sub" id="count"></p>
+    <div class="row"><button id="prev">‹ PREVIOUS</button><button id="slide">▶ SLIDESHOW</button><button id="next">NEXT ›</button></div>
+    <button data-go="p4">Midnight Cake →</button>
   </div>
+  <button data-go="p2">← Back</button>
 </section>
 
 <section class="page" id="p4">
-  <h2>একটা ইচ্ছে করো</h2>
+  <h2>A LITTLE CELEBRATION FOR YOU</h2>
+  <p>HAPPY NEW YEAR ASHA</p>
   <div class="stage"><div class="cake" id="cake">
     <div class="f" style="transform:translateZ(110px)"></div><div class="f" style="transform:rotateY(180deg) translateZ(110px)"></div>
     <div class="f" style="transform:rotateY(90deg) translateZ(110px)"></div><div class="f" style="transform:rotateY(-90deg) translateZ(110px)"></div>
     <div class="top">HAPPY<br>NEW YEAR<br>ASHA</div>
-    <div class="candle" style="transform:translate3d(-80px,0,-72px)"></div><div class="candle" style="transform:translate3d(-40px,0,-72px)"></div><div class="candle" style="transform:translate3d(0,0,-72px)"></div><div class="candle" style="transform:translate3d(40px,0,-72px)"></div><div class="candle" style="transform:translate3d(80px,0,-72px)"></div>
+    <div class="c" style="transform:translate3d(-80px,0,-72px)"></div><div class="c" style="transform:translate3d(-40px,0,-72px)"></div><div class="c" style="transform:translate3d(0,0,-72px)"></div><div class="c" style="transform:translate3d(40px,0,-72px)"></div><div class="c" style="transform:translate3d(80px,0,-72px)"></div>
   </div></div>
-  <div class="row"><button id="blow">🌬 Blow The Candles</button><button class="hide" id="to5" data-go="p5">শেষ পাতায় যাও</button></div>
+  <p class="serif hide" id="wish">May your new year be filled with happiness, peace and beautiful moments.</p>
+  <button id="blow">🌬 BLOW THE CANDLES</button>
+  <div class="row"><button data-go="p3">← Back</button><button data-go="p5">One Last Thing →</button></div>
 </section>
 
 <section class="page" id="p5">
-  <h2>For Asha</h2>
-  <button id="last">ONE LAST THING</button>
+  <h2>ONE LAST THING...</h2>
+  <p class="sub">Before You Go...</p>
+  <button id="read">READ MY LAST LETTER</button>
   <div class="letter hide" id="l2"></div>
-  <button class="hide" id="final">♥ Final Surprise</button>
-  <p class="hide" id="end">Some memories never fade...</p>
-  <button class="hide" id="again" data-go="p2">আবার দেখো</button>
+  <button class="hide" id="skip">Skip typing</button>
+  <h2 class="hide" id="e1">Some Memories Never Fade...</h2>
+  <p class="serif hide" id="e2">With Love &amp; A Silent Pain...</p>
+  <p class="hide" id="e3">Happy New Year, Asha.</p>
+  <div class="row"><button data-go="p4">← Back</button><button id="again">↻ Restart</button></div>
 </section>
 
-<nav class="bar"><button id="music">♫ Music Play</button><button id="note">🎙 ভয়েস মেসেজ</button></nav>
+<div id="bar">
+  <div><button id="play">♫ Play</button><button id="mute">🔊</button><input id="vol" type="range" min="0" max="100" value="50" aria-label="Volume"></div>
+  <div><span id="track">Music বন্ধ</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Progress"><span id="time">0:00</span></div>
+</div>
 
 <script>
 "use strict";
-/* ===== এখানে নিজের মতো বদলাও ===== */
 const PHOTOS = [
-  ["photo1.jpg","একটা সরল মুহূর্ত","কোনো সাজ ছিল না, তবু চোখ দুটো অনেক কথা বলত।"],
-  ["photo2.jpg","সেই হাসি","হালকা একটা হাসি, আজও ঠিক মনে পড়ে।"],
-  ["photo3.jpg","উৎসবের দিন","চারপাশে কত মানুষ, তবু চোখ থামত একজনের কাছেই।"],
-  ["photo4.jpg","লাল আর সাদা","সেদিনের রংগুলো স্মৃতিতে এখনও ফিকে হয়নি।"],
-  ["photo5.jpg","হাতে হাত","ফুলগুলো হয়তো শুকিয়ে গেছে, মুহূর্তটা শুকায়নি।"],
-  ["photo6.jpg","গোধূলি","সূর্য ডুবছিল, আর মনে হয়েছিল সময়টা একটু থেমে থাকুক।"],
-  ["photo7.jpg","একসাথে পথে","রাস্তাটা সামনে চলে গেছে, আমাদের পথ দুটো আলাদা হয়ে গেছে।"]
+ ["photo1.jpg","কিছু মুহূর্ত কখনো পুরোনো হয় না..."],
+ ["photo2.jpg","একটা ছবি, হাজারটা স্মৃতি।"],
+ ["photo3.jpg","সময় চলে যায়, কিন্তু কিছু অনুভূতি থেকে যায়।"],
+ ["photo4.jpg","সেদিনের রংগুলো আজও ফিকে হয়নি।"],
+ ["photo5.jpg","ছোট্ট একটা মুহূর্ত, অনেক বড় একটা স্মৃতি।"],
+ ["photo6.jpg","হয়তো মুহূর্তগুলো আর ফিরে আসবে না, তবুও স্মৃতিগুলো রয়ে যাবে।"],
+ ["photo7.jpg","Some memories never fade..."]
 ];
-const LETTER1 = "প্রিয় আশা,\n\nনতুন বছরের শুভেচ্ছা। তুমি এখন আমার জীবনে নেই, তবু তোমার জন্য ভালো চাওয়াটা রয়ে গেছে।\n\n২০২৭ তোমাকে শান্তি দিক, হাসি দিক, তোমার স্বপ্নগুলো পূরণ করুক।\n\nHappy New Year, Asha ♥";
-const LETTER2 = "আচ্ছা বউরানি, তোমার কি মনে আছে?\n\nভেবেছিলাম, আগামী বছর ঠিক এই সময়টায় তোমাকে উইশ করব।\n\nকিন্তু ভাগ্যের কী পরিহাস, এ বছর তুমি আর আমার পাশে নেই।\n\nসময় বদলেছে, বছর বদলেছে, কিন্তু কিছু স্মৃতি আজও ঠিক একই জায়গায় রয়ে গেছে।\n\nতোমাকে ফিরে আসতে বলছি না। শুধু বলছি, যে দিনগুলো আমরা একসাথে পেয়েছিলাম, সেগুলোর জন্য ধন্যবাদ।\n\nযেখানেই থাকো, ভালো থেকো।";
-const VOICE_TEXT = "শুভ নববর্ষ, আশা। তুমি এখন আমার পাশে নেই, তবু তোমার জন্য শুভকামনাটা রয়ে গেছে। নতুন বছরটা তোমার ভালো কাটুক। হাসিখুশি থেকো, ভালো থেকো।";
-/* ================================= */
+const L1 = "প্রিয় আশা,\n\nনতুন বছরের শুরুতে তোমার জন্য ছোট্ট একটা সারপ্রাইজ।\n\nজানি না, এই মুহূর্তে তুমি কেমন আছো।\nতবে নতুন বছরের প্রতিটি দিন তোমার জীবনে সুন্দর কিছু নিয়ে আসুক।\n\nতোমার হাসিটা যেন সবসময় এমনই সুন্দর থাকে।\n\nHappy New Year, Asha.";
+const L2 = "আচ্ছা বউরানি, তোমার কী মনে আছে?\n\nআগামী বছর এই সময়টায় তোমাকে আমি উইশ করব, এমন একটা মুহূর্তের কথা ভেবেছিলাম।\n\nকিন্তু ভাগ্যের কী পরিহাস, এ বছর তুমি আর আমার পাশে নেই।\n\nসময় বদলে গেছে, বছর বদলে গেছে, অনেক কিছুই বদলে গেছে।\n\nতবুও কিছু স্মৃতি আছে, যেগুলো চাইলেই ভুলে থাকা যায় না।\n\nহয়তো আজ আর আগের মতো কথা হয় না, আগের মতো পাশে থাকা হয় না।\n\nতবুও তোমার জন্য নতুন বছরের শুভকামনা রইল।\n\nভালো থেকো, বউরানি।";
 
 const $ = id => document.getElementById(id);
 const show = (id, on = true) => $(id).classList.toggle("hide", !on);
-let current = "p1", typeTimer = 0, slideTimer = 0, index = 0;
+let page = "p1", busy = false;
 
+/* ---------- sound ---------- */
+let ac, master, muted = false;
+const level = () => $("vol").value / 100;
+function audio(){
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return false;
+  if (!ac){ ac = new C(); master = ac.createGain(); master.connect(ac.destination); }
+  ac.resume(); applyVol(); return true;
+}
+function tone(f, delay, len, gain){
+  if (!ac) return;
+  const t = ac.currentTime + delay, o = ac.createOscillator(), g = ac.createGain();
+  o.frequency.value = f; g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(gain, t + .015);
+  g.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + len);
+}
+const bell = (d, len) => [[220,.08],[440,.25],[880,.09],[1214,.03]].forEach(p => tone(p[0], d, len, p[1]));
+function noise(len, freq, gain){
+  if (!ac) return;
+  const b = ac.createBuffer(1, Math.floor(ac.sampleRate * len), ac.sampleRate), a = b.getChannelData(0);
+  for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * (1 - i / a.length);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = b; f.type = "lowpass"; f.frequency.value = freq; g.gain.value = gain;
+  s.connect(f); f.connect(g); g.connect(master); s.start();
+}
+
+/* ---------- music: music.mp3, না থাকলে হালকা সুর ---------- */
+const song = new Audio("music.mp3"); song.loop = true;
+const voice = new Audio("voice.mp3");
+let playing = false, synth = 0, noSong = false;
+function applyVol(){
+  const v = muted ? 0 : level();
+  if (master) master.gain.value = v;
+  song.volume = voice.paused ? v : v * .2;
+  voice.volume = v;
+}
+const melody = () => [261.6,329.6,392,493.9,392,329.6].forEach((f, i) => tone(f, i * .8, 2, .06));
+function useSynth(){
+  noSong = true; clearInterval(synth);
+  if (!playing) return;
+  $("track").textContent = "হালকা সুর"; melody(); synth = setInterval(melody, 4800);
+}
+function setMusic(on){
+  playing = on; $("play").textContent = on ? "❚❚ Pause" : "♫ Play";
+  clearInterval(synth);
+  if (!on){ song.pause(); $("track").textContent = "Music থেমে আছে"; return; }
+  audio(); $("track").textContent = "Playing";
+  if (noSong) useSynth(); else song.play().catch(() => { if (playing) useSynth(); });
+}
+$("play").onclick = () => setMusic(!playing);
+$("vol").oninput = applyVol;
+$("mute").onclick = () => { muted = !muted; $("mute").textContent = muted ? "🔇" : "🔊"; applyVol(); };
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+song.ontimeupdate = () => {
+  if (!song.duration) return;
+  $("seek").value = song.currentTime / song.duration * 100;
+  $("time").textContent = mmss(song.currentTime) + " / " + mmss(song.duration);
+};
+$("seek").oninput = () => { if (song.duration) song.currentTime = $("seek").value / 100 * song.duration; };
+
+/* ---------- voice ---------- */
+function voiceUI(on){
+  $("wave").classList.toggle("on", on);
+  $("voice").textContent = on ? "❚❚ PAUSE VOICE" : "🎙 HEAR MY VOICE";
+  applyVol();
+}
+voice.onplay = () => voiceUI(true);
+voice.onpause = voice.onended = () => voiceUI(false);
+$("voice").onclick = () => {
+  audio();
+  if (!voice.paused) return voice.pause();
+  voice.play().catch(() => {
+    $("vmsg").textContent = "আসল রেকর্ডিং (voice.mp3) এখনও যোগ হয়নি। এটা ফোনের কৃত্রিম কণ্ঠ।";
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance("Happy New Year Asha");
+    u.lang = "en-US"; u.rate = .8; u.volume = muted ? 0 : level();
+    u.onstart = () => $("wave").classList.add("on");
+    u.onend = u.onerror = () => $("wave").classList.remove("on");
+    speechSynthesis.speak(u);
+  });
+};
+
+/* ---------- pages ---------- */
 function go(id){
-  current = id;
-  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
-  stopSlides(); scrollTo(0, 0);
+  if (busy || id === page) return;
+  busy = true; finishTyping(); stopSlides(); voice.pause();
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  $(page).classList.add("leave"); $("flash").style.opacity = .8;
+  setTimeout(() => {
+    $(page).classList.remove("on", "leave"); $(id).classList.add("on");
+    page = id; busy = false; scrollTo(0, 0); $("flash").style.opacity = 0;
+    Array.from($("dots").children).forEach((d, i) => d.classList.toggle("on", i < Number(id[1])));
+  }, 650);
 }
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
-function type(el, text, done){
-  clearInterval(typeTimer);
-  const chars = window.Intl && Intl.Segmenter
-    ? Array.from(new Intl.Segmenter("bn").segment(text), x => x.segment)
-    : Array.from(text);
+/* ---------- countdown ---------- */
+$("start").onclick = () => {
+  show("start", false); audio();
+  const begin = performance.now(); let last = -1;
+  (function step(now){
+    const left = Math.max(0, 6 - Math.floor(Math.max(0, now - begin) / 1000));
+    if (left !== last){
+      last = left;
+      const n = $("num"); n.textContent = "00:0" + left;
+      n.classList.remove("pop"); void n.offsetWidth;
+      if (left){ n.classList.add("pop"); bell(0, .9); }
+      else { bell(0, .42); bell(.45, .9); party(4); $("flash").style.opacity = 1; setTimeout(() => { show("dots"); go("p2"); }, 1200); }
+    }
+    if (left) requestAnimationFrame(step);
+  })(begin);
+};
+
+/* ---------- typing ---------- */
+let typer = 0, finishFn = null;
+function finishTyping(){ if (finishFn) finishFn(); }
+function type(el, text, speed, done){
+  finishTyping();
+  const a = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter("bn").segment(text), s => s.segment) : Array.from(text);
   let i = 0; el.textContent = ""; el.classList.remove("hide");
-  typeTimer = setInterval(() => {
-    el.textContent += chars[i++];
-    if (i >= chars.length){ clearInterval(typeTimer); if (done) done(); }
-  }, 55);
+  finishFn = () => { clearInterval(typer); finishFn = null; el.textContent = text; if (done) done(); };
+  typer = setInterval(() => { el.textContent += a[i++]; if (i >= a.length) finishTyping(); }, speed);
 }
-
-/* countdown: ৬ সেকেন্ডে 11:54 থেকে 12:00 */
-let minute = 54;
-const ticker = setInterval(() => {
-  minute++;
-  if (minute < 60){ $("t").textContent = "11:" + minute; return; }
-  clearInterval(ticker);
-  $("t").textContent = "12:00";
-  $("status").textContent = "শুভ নববর্ষ ২০২৭!";
-  party(7);
-  setTimeout(() => go("p2"), 2000);
-}, 1000);
-
-/* envelope */
 $("env").onclick = () => {
   if ($("env").classList.contains("open")) return;
+  audio(); noise(.5, 1800, .25);
   $("env").classList.add("open"); $("hint").textContent = "";
-  setTimeout(() => type($("l1"), LETTER1), 1700);
+  setTimeout(() => { if (page === "p2") type($("l1"), L1, 55); else { $("l1").textContent = L1; show("l1"); } }, 2200);
 };
 
-/* music */
-let ac = null, synth = 0, musicOn = false;
-function chime(){
-  [261.6, 329.6, 392, 493.9, 392, 329.6].forEach((f, i) => {
-    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .8;
-    o.frequency.value = f; g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(.07, t + .1); g.gain.exponentialRampToValueAtTime(.001, t + 2);
-    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 2.1);
-  });
-}
-function setMusic(on){
-  musicOn = on; $("music").textContent = on ? "❚❚ Music Pause" : "♫ Music Play";
-  clearInterval(synth);
-  if (!on){ if (ac) ac.suspend(); return; }
-  const C = window.AudioContext || window.webkitAudioContext;
-  if (!C) return;
-  ac = ac || new C(); ac.resume(); chime(); synth = setInterval(chime, 4800);
-}
-$("music").onclick = () => setMusic(!musicOn);
-
-/* voice */
-let talking = null;
-function noteLabel(on){ $("note").textContent = on ? "❚❚ ভয়েস থামাও" : "🎙 ভয়েস মেসেজ"; if (!on) talking = null; }
-$("voice").onclick = () => {
-  if (!window.speechSynthesis) return alert("এই ব্রাউজারে ভয়েস চলছে না");
-  speechSynthesis.cancel(); noteLabel(false);
-  const u = new SpeechSynthesisUtterance("Happy New Year, Asha");
-  u.lang = "en-US"; u.rate = .8; speechSynthesis.speak(u);
-};
-$("note").onclick = () => {
-  if (!window.speechSynthesis) return alert("এই ব্রাউজারে ভয়েস চলছে না। Chrome-এ খুলুন।");
-  const wasTalking = talking;
-  speechSynthesis.cancel(); noteLabel(false);
-  if (wasTalking) return;
-  const voices = speechSynthesis.getVoices();
-  const bn = voices.find(v => /^bn[-_]BD/i.test(v.lang)) || voices.find(v => /^bn/i.test(v.lang));
-  if (voices.length && !bn) return alert("ফোনে বাংলা ভয়েস নেই। Settings থেকে Text-to-speech-এ বাংলা ভাষা ডাউনলোড করুন।");
-  const u = new SpeechSynthesisUtterance(VOICE_TEXT);
-  u.lang = bn ? bn.lang : "bn-BD"; if (bn) u.voice = bn;
-  u.rate = .85;
-  u.onend = u.onerror = () => { if (talking === u) noteLabel(false); };
-  talking = u; noteLabel(true); speechSynthesis.speak(u);
-};
-if (window.speechSynthesis) speechSynthesis.getVoices();
-
-/* lock + gallery */
+/* ---------- memories ---------- */
+let idx = 0, slides = 0;
 $("lock").onsubmit = e => {
   e.preventDefault();
   const box = $("lock");
   if (box.classList.contains("ok")) return;
   if ($("pw").value !== "2766"){
     box.classList.remove("no"); void box.offsetWidth; box.classList.add("no");
-    $("msg").textContent = "পাসওয়ার্ড মেলেনি, আবার চেষ্টা করো"; $("pw").value = ""; return;
+    $("msg").textContent = "পাসওয়ার্ডটি মেলেনি, আবার চেষ্টা করো"; $("pw").value = ""; return;
   }
-  box.classList.add("ok"); $("icon").textContent = "🔓"; $("pw").blur(); party(2);
-  setTimeout(() => { show("lock", false); show("gallery"); build(); }, 1300);
+  audio(); tone(660, 0, .3, .12); tone(990, .18, .6, .12);
+  box.classList.add("ok"); $("icon").textContent = "🔓"; $("msg").textContent = ""; $("pw").blur();
+  setTimeout(() => { show("lock", false); show("gal"); view(0); }, 1200);
 };
-function build(){
-  $("line").textContent = "";
-  PHOTOS.forEach((p, i) => {
-    const b = document.createElement("button");
-    b.textContent = i + 1; b.title = p[1]; b.onclick = () => view(i);
-    $("line").appendChild(b);
-  });
-  view(0);
-}
 function view(i){
-  index = (i + PHOTOS.length) % PHOTOS.length;
-  const p = PHOTOS[index], img = $("photo");
-  img.classList.remove("show", "hide"); show("empty", false);
-  img.onload = () => requestAnimationFrame(() => requestAnimationFrame(() => img.classList.add("show")));
-  img.onerror = () => { img.classList.add("hide"); show("empty"); };
-  img.removeAttribute("src"); img.src = p[0];
-  $("cap").textContent = p[1] + " — " + p[2];
-  Array.from($("line").children).forEach((b, n) => b.classList.toggle("act", n === index));
+  idx = (i + PHOTOS.length) % PHOTOS.length;
+  const img = $("img");
+  img.classList.remove("show", "hide"); show("none", false);
+  img.onload = () => setTimeout(() => img.classList.add("show"), 60);
+  img.onerror = () => { img.classList.add("hide"); show("none"); };
+  img.removeAttribute("src"); img.src = PHOTOS[idx][0];
+  $("cap").textContent = PHOTOS[idx][1];
+  $("count").textContent = (idx + 1) + " / " + PHOTOS.length;
 }
-function stopSlides(){ clearInterval(slideTimer); slideTimer = 0; $("play").textContent = "▶ Slideshow"; }
-$("play").onclick = () => {
-  if (slideTimer) return stopSlides();
-  $("play").textContent = "❚❚ Pause"; slideTimer = setInterval(() => view(index + 1), 5000);
+function stopSlides(){ clearInterval(slides); slides = 0; $("slide").textContent = "▶ SLIDESHOW"; }
+$("slide").onclick = () => {
+  if (slides) return stopSlides();
+  $("slide").textContent = "❚❚ PAUSE"; slides = setInterval(() => view(idx + 1), 5000);
 };
-$("prev").onclick = () => view(index - 1);
-$("next").onclick = () => view(index + 1);
+$("prev").onclick = () => view(idx - 1);
+$("next").onclick = () => view(idx + 1);
 
-/* cake + final */
+/* ---------- cake ---------- */
 $("blow").onclick = () => {
-  $("cake").classList.add("out"); show("blow", false); party(9);
-  setTimeout(() => show("to5"), 1500);
+  const c = $("cake");
+  if (c.classList.contains("out")){
+    c.classList.remove("out"); show("wish", false); $("blow").textContent = "🌬 BLOW THE CANDLES"; return;
+  }
+  if (c.classList.contains("puff")) return;
+  audio(); noise(1.2, 700, .5); c.classList.add("puff");
+  setTimeout(() => {
+    c.classList.remove("puff"); c.classList.add("out"); show("wish");
+    $("blow").textContent = "↻ REPLAY"; party(8);
+    [523,659,784,1047].forEach((f, i) => tone(f, i * .14, .8, .1));
+    for (let i = 1; i < 5; i++) setTimeout(() => noise(.35, 2500, .15), i * 500);
+  }, 1100);
 };
-$("last").onclick = () => {
-  show("last", false);
-  type($("l2"), LETTER2, () => show("final"));
-};
-$("final").onclick = () => { show("final", false); show("end"); show("again"); party(10); };
 
-/* sky, petals, hearts, fireworks */
-const cv = $("sky"), x = cv.getContext("2d");
+/* ---------- final ---------- */
+$("read").onclick = () => {
+  show("read", false); show("skip");
+  type($("l2"), L2, 80, () => {
+    show("skip", false); show("e1");
+    setTimeout(() => show("e2"), 2500);
+    setTimeout(() => show("e3"), 6000);
+  });
+};
+$("skip").onclick = finishTyping;
+$("again").onclick = () => location.reload();
+
+/* ---------- sky ---------- */
+const cv = $("cv"), x = cv.getContext("2d");
 let W, H, sparks = [];
-function size(){
-  const r = Math.min(devicePixelRatio || 1, 1.5);
-  W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
-}
+function size(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
 addEventListener("resize", size); size();
-const rnd = n => Math.random() * n;
-const stars = Array.from({length: 90}, () => ({x: rnd(1), y: rnd(1), r: rnd(1.4) + .3, p: rnd(6)}));
-const drift = Array.from({length: 24}, (_, i) => ({x: rnd(1), y: rnd(1), v: .0004 + rnd(.0007), p: rnd(6), k: i % 3}));
+const R = n => Math.random() * n;
+const stars = Array.from({length: 80}, () => [R(1), R(1), R(1.3) + .3, R(6)]);
+const drift = Array.from({length: 26}, (_, i) => ({x: R(1), y: R(1), v: .0003 + R(.0007), p: R(6), k: i % 3}));
 function party(n){
   for (let b = 0; b < n; b++) setTimeout(() => {
-    const cx = W * (.15 + rnd(.7)), cy = H * (.12 + rnd(.35));
-    const color = ["#F4D59A", "#E9A9C7", "#8D5BCE"][b % 3];
-    for (let i = 0; i < 46; i++){
-      const a = rnd(6.28), s = 1 + rnd(3.5);
-      sparks.push({x: cx, y: cy, dx: Math.cos(a) * s, dy: Math.sin(a) * s, life: 1, color});
+    const cx = W * (.15 + R(.7)), cy = H * (.1 + R(.35));
+    for (let i = 0; i < 42; i++){
+      const a = R(6.28), s = 1 + R(3.5);
+      sparks.push({x: cx, y: cy, dx: Math.cos(a) * s, dy: Math.sin(a) * s, l: 1, c: ["#F4D59A","#E9A9C7","#8D5BCE"][(b + (i % 5 ? 0 : 1)) % 3]});
     }
-  }, b * 380);
+  }, b * 350);
 }
-function draw(t){
-  x.clearRect(0, 0, W, H);
-  x.fillStyle = "#fff";
-  stars.forEach(s => {
-    x.globalAlpha = .35 + .35 * Math.sin(t / 700 + s.p);
-    x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.3); x.fill();
-  });
+(function draw(t){
+  t = t || 0; x.clearRect(0, 0, W, H); x.fillStyle = "#fff";
+  stars.forEach(s => { x.globalAlpha = .35 + .3 * Math.sin(t / 700 + s[3]); x.fillRect(s[0] * W, s[1] * H, s[2] * 1.5, s[2] * 1.5); });
   drift.forEach(d => {
-    d.y += current === "p2" ? d.v * 2 : -d.v;
-    if (d.y > 1.05) d.y = -.05; if (d.y < -.05) d.y = 1.05;
+    const petal = page === "p2" && d.k === 1;
+    d.y += petal ? d.v * 2 : -d.v; if (d.y > 1.05) d.y = -.05; if (d.y < -.05) d.y = 1.05;
     const px = d.x * W + Math.sin(t / 1400 + d.p) * 18, py = d.y * H;
-    x.globalAlpha = .5; x.fillStyle = d.k ? "#E9A9C7" : "#F4D59A";
-    if (d.k === 0){ x.beginPath(); x.arc(px, py, 2, 0, 6.3); x.fill(); }
-    else if (current === "p2"){ x.beginPath(); x.ellipse(px, py, 8, 4.5, t / 900 + d.p, 0, 6.3); x.fill(); }
-    else { x.font = "14px serif"; x.fillText("♥", px, py); }
+    x.globalAlpha = .45; x.fillStyle = d.k === 1 ? "#E9A9C7" : "#F4D59A";
+    if (petal){ x.beginPath(); x.ellipse(px, py, 8, 4.5, t / 900 + d.p, 0, 6.3); x.fill(); }
+    else if (d.k === 2 && page !== "p5"){ x.font = "13px serif"; x.fillText("♥", px, py); }
+    else { x.beginPath(); x.arc(px, py, 1.8, 0, 6.3); x.fill(); }
   });
-  sparks.forEach(s => {
-    s.x += s.dx; s.y += s.dy; s.dy += .035; s.life -= .011;
-    x.globalAlpha = Math.max(0, s.life); x.fillStyle = s.color; x.fillRect(s.x, s.y, 3, 3);
-  });
-  sparks = sparks.filter(s => s.life > 0);
-  x.globalAlpha = 1;
+  sparks.forEach(s => { s.x += s.dx; s.y += s.dy; s.dy += .035; s.l -= .011; x.globalAlpha = Math.max(0, s.l); x.fillStyle = s.c; x.fillRect(s.x, s.y, 3, 4); });
+  sparks = sparks.filter(s => s.l > 0); x.globalAlpha = 1;
   requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
+})();
 </script>
 </body>
 </html>
