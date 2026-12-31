@@ -20,10 +20,8 @@ button{font:inherit;color:var(--ink);background:linear-gradient(135deg,#3b2466,#
 button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .hide{display:none!important}
-.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:440px}
-.clock div{border:1px solid #e9a9c755;border-radius:90px 90px 14px 14px;padding:20px 2px 10px;background:#21143b99}
-.clock b{display:block;font:400 clamp(30px,9vw,48px) Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
-.clock span{font-size:12px;color:var(--rose)}
+.clock{width:100%;max-width:440px;border:1px solid #e9a9c755;border-radius:220px 220px 16px 16px;padding:48px 8px 30px;background:#21143b99}
+.clock b{font:400 clamp(64px,22vw,120px) Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums;text-shadow:0 0 30px #f4d59a66}
 .env{position:relative;width:min(300px,82vw);height:200px;margin-top:40px;perspective:900px;cursor:pointer;animation:float 4s ease-in-out infinite;background:#4a2d78;border:0;border-radius:8px;padding:0;box-shadow:0 20px 50px #000a}
 @keyframes float{50%{transform:translateY(-9px)}}
 .env i{position:absolute;left:0;right:0;top:0;bottom:0;display:block}
@@ -65,17 +63,14 @@ button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--
 
 <section class="page on" id="p1">
   <h2>A Midnight Memory</h2>
-  <p id="status">রাত ১১:৫৪ থেকে শুরু হবে শেষ মুহূর্তের অপেক্ষা</p>
-  <div class="clock">
-    <div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div>
-    <div><b id="m">00</b><span>Minutes</span></div><div><b id="s">00</b><span>Seconds</span></div>
-  </div>
+  <p id="status">নতুন বছর আসছে...</p>
+  <div class="clock"><b id="t">11:54</b></div>
 </section>
 
 <section class="page" id="p2">
   <h1>HAPPY NEW YEAR<br>ASHA</h1>
   <button class="env" id="env" aria-label="খামটি খুলুন"><i class="paper"></i><i class="front"></i><i class="flap"></i><i class="seal">♥</i></button>
-  <p id="hint">খামটি স্পর্শ করো</p>
+  <p id="hint">খামটি খোলো</p>
   <div class="letter hide" id="l1"></div>
   <div class="row"><button id="voice">🔊 Play Voice</button><button data-go="p3">Secret Memories</button></div>
 </section>
@@ -121,7 +116,6 @@ button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--
 <script>
 "use strict";
 /* ===== এখানে নিজের মতো বদলাও ===== */
-const TEST_SECONDS = 0; // পরীক্ষা করতে 10 দাও, পরে আবার 0 করো
 const PHOTOS = [
   ["photo1.jpg","একটা সরল মুহূর্ত","কোনো সাজ ছিল না, তবু চোখ দুটো অনেক কথা বলত।"],
   ["photo2.jpg","সেই হাসি","হালকা একটা হাসি, আজও ঠিক মনে পড়ে।"],
@@ -159,22 +153,17 @@ function type(el, text, done){
   }, 55);
 }
 
-/* countdown: Bangladesh = UTC+6 */
-const target = TEST_SECONDS || location.search.includes("test")
-  ? Date.now() + (TEST_SECONDS || 10) * 1000
-  : Date.parse("2027-01-01T00:00:00+06:00");
-let ticker = 0, arrived = false;
-function tick(){
-  const left = Math.max(0, Math.ceil((target - Date.now()) / 1000));
-  const v = {d: left / 86400, h: left % 86400 / 3600, m: left % 3600 / 60, s: left % 60};
-  for (const k in v) $(k).textContent = String(Math.floor(v[k])).padStart(2, "0");
-  if (left <= 360) $("status").textContent = left ? "আর মাত্র কয়েকটা মুহূর্ত..." : "শুভ নববর্ষ ২০২৭!";
-  if (!left && !arrived){
-    arrived = true; clearInterval(ticker); party(7);
-    setTimeout(() => { if (current === "p1") go("p2"); }, 2500);
-  }
-}
-ticker = setInterval(tick, 250); tick();
+/* countdown: ৬ সেকেন্ডে 11:54 থেকে 12:00 */
+let minute = 54;
+const ticker = setInterval(() => {
+  minute++;
+  if (minute < 60){ $("t").textContent = "11:" + minute; return; }
+  clearInterval(ticker);
+  $("t").textContent = "12:00";
+  $("status").textContent = "শুভ নববর্ষ ২০২৭!";
+  party(7);
+  setTimeout(() => go("p2"), 2000);
+}, 1000);
 
 /* envelope */
 $("env").onclick = () => {
